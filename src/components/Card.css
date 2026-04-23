@@ -1,0 +1,173 @@
+/* カードセル（番号ラベル + カード本体） */
+.card-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+/* 左上の番号ラベル（2枚以上表示時のみ） */
+.card-number {
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  padding-left: 2px;
+  user-select: none;
+  /* グリッドサイズに応じてサイズ調整（下で上書き） */
+  font-size: clamp(22px, 3.4vw, 36px);
+}
+
+.card-cell.size-2 .card-number { font-size: clamp(26px, 4vw, 44px); }
+.card-cell.size-4 .card-number { font-size: clamp(24px, 3.4vw, 38px); }
+.card-cell.size-6 .card-number { font-size: clamp(20px, 2.6vw, 30px); }
+.card-cell.size-9 .card-number { font-size: clamp(18px, 2.2vw, 26px); }
+
+.card {
+  /* ボタン要素のリセット */
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+
+  /* 3D flip の舞台 */
+  perspective: 1200px;
+
+  /* 正方形。グリッドで cell を埋める */
+  width: 100%;
+  aspect-ratio: 1 / 1;
+
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.card:focus-visible {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4);
+  border-radius: 18px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.card.is-flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-front {
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+}
+
+.card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6%;
+  -webkit-user-drag: none;
+}
+
+.card-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+}
+.placeholder-icon { font-size: clamp(32px, 8vw, 72px); }
+.placeholder-label { font-size: clamp(10px, 1.4vw, 14px); }
+
+.card-back {
+  background: var(--card-back-bg);
+  border: 2px solid var(--accent);
+  transform: rotateY(180deg);
+}
+
+/* 漢字＋ひらがなの2段表記スタック */
+.card-word-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15em;
+  width: 100%;
+  padding: 0 4%;
+}
+
+.card-word {
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  padding: 0 6%;
+  text-align: center;
+  line-height: 1.1;
+  white-space: nowrap;
+  /* --base: グリッドサイズごとのベースフォントサイズ
+     --mul:  文字数に応じた縮小倍率（5文字以上で縮小） */
+  --base: clamp(24px, 8vw, 96px);
+  --mul: 1;
+  font-size: calc(var(--base) * var(--mul));
+}
+
+/* ひらがな読みは漢字の約 55% のサイズで1段下 */
+.card-reading {
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  padding: 0 6%;
+  text-align: center;
+  line-height: 1.1;
+  white-space: nowrap;
+  --base: clamp(16px, 5vw, 56px);
+  --mul: 1;
+  font-size: calc(var(--base) * var(--mul));
+}
+
+/* グリッドの枚数ごとのベースサイズ */
+.card.size-1 .card-word { --base: clamp(48px, 10vw, 160px); }
+.card.size-2 .card-word { --base: clamp(40px, 8vw, 120px); }
+.card.size-4 .card-word { --base: clamp(28px, 5.5vw, 72px); }
+.card.size-6 .card-word { --base: clamp(22px, 4vw, 56px); }
+.card.size-9 .card-word { --base: clamp(18px, 3vw, 44px); }
+
+.card.size-1 .card-reading { --base: clamp(26px, 5.5vw, 88px); }
+.card.size-2 .card-reading { --base: clamp(22px, 4.4vw, 64px); }
+.card.size-4 .card-reading { --base: clamp(16px, 3vw, 40px); }
+.card.size-6 .card-reading { --base: clamp(14px, 2.2vw, 30px); }
+.card.size-9 .card-reading { --base: clamp(12px, 1.7vw, 24px); }
+
+/* 文字数に応じた縮小（5文字以上）
+   1行に収めるため段階的に小さくする */
+.card-word.len-5    { --mul: 0.78; }
+.card-word.len-6    { --mul: 0.65; }
+.card-word.len-7    { --mul: 0.56; }
+.card-word.len-long { --mul: 0.48; }
+
+/* hover で少し浮く */
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-2px);
+    transition: transform 0.15s;
+  }
+}

@@ -1,0 +1,120 @@
+.trial-panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.trial-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.trial-progress {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+}
+.trial-index {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--muted);
+}
+.trial-current {
+  font-size: 15px;
+  color: var(--text);
+}
+.trial-current strong {
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: 20px;
+  color: var(--accent);
+  margin-left: 4px;
+}
+.trial-timer {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 22px;
+  font-weight: 600;
+  color: #475569;
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  min-width: 110px;
+  text-align: center;
+}
+.trial-timer.is-running {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.trial-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.btn-start {
+  flex: 1 1 auto;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-start:hover { background: #1d4ed8; }
+
+.btn-group-judge {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 auto;
+}
+.btn-judge {
+  flex: 1;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 14px 12px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-o {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+.btn-o:hover { background: #bbf7d0; }
+.btn-triangle {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+.btn-triangle:hover { background: #fde68a; }
+.btn-x {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+.btn-x:hover { background: #fecaca; }
+
+.btn-skip {
+  font: inherit;
+  font-size: 14px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+}
+.btn-skip:hover { background: #f8fafc; }

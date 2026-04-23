@@ -1,0 +1,292 @@
+# 絵カード画像生成プロンプト定義
+#
+# 書き方
+#  - items の下に <vocabulary_id>: "<被写体の英語描写>" を書く
+#  - items[id] が空または未定義の場合は scripts/generate-images.mjs の汎用プロンプトにフォールバック
+#  - defaults.style_prefix / style_suffix で全体のスタイルを統一
+#  - 失語症の訓練素材なので「単一被写体」「認識しやすい」「文字なし」を重視
+#
+# 書き換えたい場合はYAMLだけ触ればOK（スクリプト側の変更は不要）
+
+defaults:
+  style_prefix: "A clear, simple flat illustration of"
+  style_suffix: >-
+    Single subject centered on a pure white background.
+    Clean bold black outline, soft flat pastel colors, minimal shading.
+    Recognizable at a glance to middle-aged Japanese adults.
+    No text, no letters, no Japanese characters, no numbers, no watermark, no shadow, no border.
+    Picture card style for speech therapy.
+
+items:
+  # ───────── 日常生活（daily） ─────────
+
+  # 家の中
+  house: "a typical Japanese suburban two-story house, beige walls, gray tiled roof, front view"
+  door: "a single wooden interior door with a round metal handle, closed, front view"
+  chair: "a single wooden dining chair, three-quarter side view"
+  desk: "a plain wooden desk with four legs and an empty surface, three-quarter view"
+  bed: "a single western-style bed with white pillow and neatly made blanket, side view"
+  sofa: "a three-seat beige fabric sofa, three-quarter front view"
+  tv: "a modern flat-screen television on a low stand, blank gray screen, front view"
+  clock: "a round analog wall clock with clear hour and minute hands (no numbers on the face)"
+  phone: "a classic beige home telephone with curly cord and handset resting on the cradle"
+  refrigerator: "a tall white Japanese two-door home refrigerator, front view, doors closed"
+  microwave: "a white countertop microwave oven with a simple digital display (no text), front view"
+  rice-cooker: "a white Japanese electric rice cooker with a domed lid, front view"
+  washer: "a white top-loading Japanese washing machine with a round drum lid, front view"
+  toilet: "a western-style white toilet with seat down, three-quarter side view"
+  bath: "a deep square Japanese home bathtub (ofuro) filled with clear water, side view"
+  toothbrush: "a single manual toothbrush laid horizontally, blue handle, white bristles"
+  towel: "a neatly folded fluffy bath towel, soft pastel blue"
+  futon: "a Japanese futon bedding laid out on a tatami floor, pillow at the top"
+  mirror: "a simple oval wall mirror with a thin frame, reflecting a plain white background"
+  curtain: "a pair of light blue curtains hanging on a rail in front of a bright window"
+  trash-bin: "a small white cylindrical household trash bin with a flip lid"
+
+  # 玄関
+  entrance: "a Japanese home entrance hall (genkan) with a step up, coat hanger on the wall, shoes on the floor"
+  shoes: "a pair of brown leather lace-up shoes placed neatly side by side"
+  slippers: "a pair of light blue house slippers placed together, top view"
+  intercom: "a white wall-mounted video intercom panel with a small camera lens and call button"
+
+  # 洗面・洗濯
+  washbasin: "a white ceramic bathroom sink mounted on a vanity cabinet, chrome faucet, front view"
+  soap: "a single bar of white hand soap on a small soap dish"
+  shampoo: "a single standing shampoo bottle with a pump, pastel color, simple label (no text)"
+  hanger: "a single plain white plastic clothes hanger, front view"
+  detergent: "a standing laundry detergent bottle with a simple colored label (no text), front view"
+
+  # 外出
+  wallet: "a closed brown leather bi-fold wallet lying flat"
+  key: "a single gold house key attached to a simple ring"
+  glasses: "a pair of simple black-framed eyeglasses, front view, lenses visible"
+  car: "a modern compact white sedan car, side profile"
+  bicycle: "a classic step-through city bicycle, light blue, with a front basket, side view"
+  train: "a modern Japanese commuter train, side view, green and white, doors closed"
+  bus: "a city bus, side profile view, light blue and white"
+  umbrella: "a classic long black umbrella, closed, standing upright"
+  supermarket: "a supermarket storefront with automatic sliding glass doors and a produce display visible inside"
+  mask: "a single white surgical face mask, front view, lying flat"
+
+  # 受診
+  medicine: "a small white pill bottle next to several round white pills on a white surface"
+  hospital: "a tall white hospital building with a red cross sign on the facade, front view"
+  thermometer: "a single digital thermometer, white and gray, showing a simple display (no numbers visible), side view"
+  bp-monitor: "a white automatic blood pressure cuff wrapped around an arm, machine on a table"
+  prescription: "a single folded white prescription paper slip with simple lines (no readable text)"
+  stethoscope: "a medical stethoscope with two earpieces and a round chest piece, lying on a white surface"
+
+  # 食事
+  rice: "a white porcelain bowl filled with steaming fluffy white rice"
+  miso-soup: "a red lacquer bowl of miso soup with a few tofu cubes and green onion floating on top"
+  bread: "a single slice of soft white bread on a small plate"
+  egg: "a single whole chicken egg standing upright on a white surface"
+  fish: "a single grilled fish (whole) on a white plate, side view"
+  vegetables: "a mixed bunch of fresh green vegetables (broccoli, carrot, cabbage) on a white surface"
+  water: "a clear drinking glass filled with water, condensation droplets on the surface"
+  green-tea: "a white ceramic cup filled with pale green tea, gentle steam rising"
+  milk: "a tall glass of white milk next to a small white milk carton"
+  coffee: "a white ceramic coffee cup on a saucer, filled with dark coffee, thin steam rising"
+  apple: "a single bright red apple with a small green leaf on the stem, front view"
+  banana: "a single yellow banana, curved shape, laid horizontally"
+  chopsticks: "a pair of plain wooden Japanese chopsticks lying parallel to each other"
+  bowl: "a traditional Japanese rice bowl (chawan), white with simple blue pattern, empty, front view"
+  plate: "a plain white round ceramic dinner plate, top view"
+  cup: "a simple cylindrical clear drinking glass, empty"
+  spoon: "a single silver metal tablespoon, lying flat"
+
+  # 家族
+  family: "a smiling Japanese family of four (father, mother, son, daughter) standing together in casual clothes"
+  husband: "a smiling middle-aged Japanese man in a casual collared shirt, standing portrait"
+  wife: "a smiling middle-aged Japanese woman with short hair, casual blouse, standing portrait"
+  child: "a smiling Japanese elementary school child in casual clothes, standing portrait"
+  father: "a smiling elderly Japanese man with gray hair, casual cardigan, standing portrait"
+  mother: "a smiling elderly Japanese woman with short gray hair, casual blouse, standing portrait"
+  grandfather: "a smiling Japanese grandfather with white hair and a gentle expression, standing portrait"
+  grandmother: "a smiling Japanese grandmother with white hair in a bun, wearing a simple kimono top, standing portrait"
+
+  # 持ち物
+  smartphone: "a single modern black smartphone standing upright, blank screen facing forward"
+  eco-bag: "a reusable canvas tote bag, green, standing open, front view"
+  handkerchief: "a neatly folded light blue cotton handkerchief, top view"
+  tissue: "a small square pocket tissue pack in a pastel wrapper"
+
+  # 仕事共通
+  work-bag: "a brown leather business briefcase, closed, standing upright"
+  meeting-common: "a round meeting table seen from slightly above, four business people seated and discussing"
+  mail-common: "a single white sealed envelope with a small @ symbol on it (no text)"
+  document-common: "a neat stack of white paper documents on a clean desk"
+  computer-common: "an open silver laptop computer on a desk, blank gray screen, front view"
+
+  # ───────── 教師（teacher） ─────────
+
+  # A: 具体語（授業・教室）
+  t-blackboard: "a large green school blackboard with a wooden frame and chalk tray, empty surface"
+  t-chalk: "a single stick of white chalk lying on a flat surface"
+  t-textbook: "an open school textbook showing simple diagrams and placeholder illustrations (no readable text)"
+  t-notebook: "a closed ruled school notebook with a plain colored cover"
+  t-pencil: "a single yellow wooden pencil with a pink eraser tip, sharpened"
+  t-eraser: "a plain white rectangular rubber eraser"
+  t-print: "a single A4 school handout worksheet with simple lined boxes and diagrams (no readable text), lying flat"
+  t-homework: "a small stack of school worksheets with a pencil placed on top (no readable text)"
+  t-test: "a test answer sheet with empty answer boxes and a red circle stamp in the corner (no readable text)"
+  t-classroom: "a tidy Japanese elementary school classroom with rows of wooden desks and chairs facing a blackboard at the front"
+  t-desk: "a single wooden school student desk with a shelf underneath, three-quarter view"
+  t-student: "a Japanese elementary school student in a simple school uniform, holding a pencil case"
+  t-school: "a typical Japanese elementary school building, three stories, clock on the facade, front view"
+
+  # A: 具体語（学校生活）
+  t-lunch: "a Japanese school lunch tray with a bowl of rice, a bowl of miso soup, a grilled fish, and a milk carton"
+  t-staffroom: "a Japanese school staff room with several desks covered in books and papers, chairs, a whiteboard"
+  t-sports-day: "Japanese elementary school children running a race on a dirt track, wearing red and white caps"
+
+  # A: 具体語（保護者・書類）
+  t-parent: "a Japanese parent (middle-aged mother) wearing casual clothes, standing at a school entrance, holding a bag"
+  t-interview: "a teacher and a parent sitting across a small table facing each other, speaking calmly in a quiet room"
+  t-phone: "a classic beige office desk telephone, handset on cradle"
+  t-schedule: "a weekly school timetable grid with colored rectangles in each cell (no readable text)"
+  t-grade: "a school report card page with empty graded boxes and simple letter marks (no readable text)"
+  t-plan: "a stack of teacher lesson plan documents with ruled tables (no readable text)"
+  t-report: "an open Japanese school report card (tsuuchi-hyou) with blank ruled sections (no readable text)"
+
+  # B: ヒント併用で扱う業務語（日本語プロンプト・negative付き）
+  t-pta:
+    prompt: >-
+      絵カード用のやさしいフラットイラスト。
+      日本の小学校の教室の中。
+      画面中央に、前に立って説明している教師を1人。
+      その前に、机に座って教師の話を聞いている大人の保護者を複数人。
+      背景には黒板と教室らしい机と椅子を少しだけ見せる。
+      保護者は子どもではなく大人だとすぐわかる見た目にする。
+      全体は明るく、「学校での保護者向けの集まり」とわかる雰囲気。
+      絵だけで「保護者会」と連想しやすいことを最優先。
+      文字なし、ロゴなし。
+    negative: >-
+      子どもばかりが映る構図、卒業式のような式典、会社の会議、
+      教師がいない場面、保護者が1人だけの構図、文字入りポスター
+
+  t-absence:
+    prompt: >-
+      絵カード用のやさしいフラットイラスト。
+      日本の家庭の室内。
+      画面中央に、布団やベッドで休んでいる小学生の子どもを描く。
+      近くに、心配そうな保護者がスマートフォンまたは電話で学校へ連絡している様子を描く。
+      子どもには体調不良がわかるよう、額の冷却シートや体温計などを入れる。
+      背景または小さな補助要素として、学校の建物アイコンやランドセルを入れて
+      「学校を休む連絡」だとわかりやすくする。
+      絵だけで「欠席連絡」と伝わることを最優先。
+      文字なし、ロゴなし。
+    negative: >-
+      ただ電話しているだけの場面、病院の診察場面、学校内での電話、
+      仕事の電話、救急場面、文字入り画面
+
+  t-consult:
+    prompt: >-
+      絵カード用のやさしいフラットイラスト。
+      日本の小学校の室内。
+      画面中央に、机をはさんで向かい合う教師と相談者を描く。
+      相談者は少し困っている表情、教師はやさしく話を聞いている表情にする。
+      机の上にはノートや書類を少し置き、話し合いの場だとわかるようにする。
+      困りごとを示すため、相談者の頭の近くに小さな悩みの記号を控えめに入れてよい。
+      「話を聞く」「困りごとを相談する」場面だと一目で伝わる構図にする。
+      文字なし、ロゴなし。
+    negative: >-
+      ただ雑談しているように見える場面、叱られている場面、会社の面接、
+      大人数の会議、保護者会と同じ構図、文字入り吹き出し
+
+  t-eval:
+    prompt: >-
+      絵カード用のやさしいフラットイラスト。
+      画面中央に、1枚の評価表を大きく見せる。
+      評価表は、複数の行と項目欄があり、丸印やチェック欄がある学校用の評価シートとして表現する。
+      右下または横に、赤ペンを持つ教師の手を添えて、評価を書き込んでいる様子を示す。
+      背景は最小限にし、紙そのものが主役になるようにする。
+      整った表形式の紙を強調して「評価表」と推測しやすくする。
+      文字なし、ロゴなし。
+    negative: >-
+      成績通知表そのものに見えすぎる表現、会社の人事評価シート、難解なグラフ、
+      細かすぎる文字、読めない小文字、ただの白紙
+
+  t-newsletter:
+    prompt: >-
+      絵カード用のやさしいフラットイラスト。
+      画面中央に、学年だよりの紙を大きく1枚見せる。
+      紙の中には、学校の建物、小学生、季節のイラスト、行事を連想する小さな飾りなどを配置し
+      「学校からのおたより」という雰囲気を出す。
+      連絡プリントよりも少し華やかで、親しみやすい学校配布物に見えるようにする。
+      主役は紙そのもの。学校らしいおたより感を重視する。
+      文字なし、ロゴなし。
+    negative: >-
+      ただの白黒プリント、通知表、テスト用紙、会社の社内報、
+      情報量が多すぎる新聞風デザイン、細かすぎる文字
+
+  t-attendance:
+    prompt: >-
+      絵カード用のやさしいフラットイラスト。
+      画面中央に、出席簿を大きく見せる。
+      出席簿は、複数の行に児童名が並んでいるような一覧表の見た目で、
+      各行に出席確認の丸印やチェック欄がある学校用の記録帳として描く。
+      教師が手に持っている、または机の上で確認している様子を入れる。
+      背景には教室らしい机や黒板を少し入れてもよい。
+      「出席を確認する表」と一目で伝わるようにする。
+      文字なし、ロゴなし。
+    negative: >-
+      成績表、名簿だけの紙、会社の出勤簿、テスト答案、細かすぎる文字、
+      誰が見ても用途がわからない普通の書類
+
+  t-notice:
+    prompt: >-
+      絵カード用のやさしいフラットイラスト。
+      日本の小学校の教室。
+      画面中央に、教師が小学生へ1枚のプリントを手渡している場面を描く。
+      プリントは、シンプルなお知らせ用紙に見えるよう、日付欄や学校アイコン、
+      箇条書き風のレイアウトをやさしく表現する。
+      学年だよりよりもシンプルで実務的な「1枚のお知らせプリント」に見えるようにする。
+      児童は受け取っている様子がわかりやすいポーズにする。
+      手渡しの場面を強調して「連絡プリント」と推測できるようにする。
+      文字なし、ロゴなし。
+    negative: >-
+      学年だよりと同じくらい華やかな紙、テスト用紙、宿題プリント、
+      単なるメモ用紙、会社資料、読めない細かい文字
+
+  # ───────── 管理職・事務職（manager） ─────────
+
+  # 会議
+  m-meeting: "four Japanese business people in suits sitting around a rectangular conference table, discussing"
+  m-agenda: "a single sheet of paper with a blank header and a bulleted list of empty items on a table"
+  m-minutes: "an open notebook on a meeting table with handwritten wavy lines representing notes (no readable text)"
+  m-projector: "a black video projector on a ceiling mount, projecting a blank light rectangle onto a wall"
+  m-whiteboard: "a clean white office whiteboard on a wall with a black marker resting on its tray"
+  m-meeting-room: "a modern Japanese meeting room with a long table, chairs on both sides, a whiteboard at the far end"
+
+  # 報告・書類
+  m-report: "one Japanese businessman in a suit handing a document to another businessman across a desk"
+  m-material: "a bound office report document with a plain cover, lying on a desk"
+  m-document: "a tidy stack of business documents held together with a binder clip"
+  m-envelope: "a plain white office envelope, sealed, lying flat on a surface"
+  m-mail: "a computer screen showing an email inbox icon with a small red notification dot"
+  m-phone: "a black office desk phone with multiple buttons, handset on the cradle"
+
+  # 承認・署名
+  m-stamp: "a Japanese personal seal (hanko) standing upright next to an open red inkpad on a desk"
+  m-sign: "a hand holding a black ballpoint pen signing on a blank signature line on a document"
+  m-contract: "a bound contract document with a pen resting on top, closed (no readable text)"
+
+  # 調整
+  m-schedule: "an open weekly planner notebook on a desk with colored blocks marking appointments (no readable text)"
+  m-calendar: "a wall calendar showing a single month grid, current day circled in red"
+  m-deadline: "a desk calendar page with a specific date marked with a bold red circle and an arrow"
+
+  # 備品
+  m-pc: "a modern silver desktop computer monitor and keyboard on an office desk, front view"
+  m-printer: "a white office multifunction printer with a paper tray, front three-quarter view"
+  m-copier: "a large white office photocopier machine with a document feeder on top, three-quarter front view"
+  m-desk: "an organized office desk with a monitor, keyboard, notebook, and pen holder, three-quarter view"
+  m-file: "a thick ring binder file folder standing upright with colored index tabs"
+  m-stapler: "a single gray desktop stapler, side view"
+  m-sticky: "a small stack of yellow sticky notes (post-it), slightly fanned out, top view"
+  m-shredder: "a white desktop paper shredder with a clear bin at the bottom showing shredded paper strips"
+  m-id-card: "a white employee ID card with a simple portrait photo placeholder and a clip-on lanyard"
+  m-business-card: "a single plain white Japanese business card (meishi) lying on a wooden surface"
+  m-office: "a bright modern Japanese open-plan office interior with rows of desks and computers"
+  m-adjust: "two business people looking at a shared calendar on a desk, one pointing to a date"
