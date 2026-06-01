@@ -8,3 +8,7 @@ dist-ssr
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# Apps Script (clasp) — 実プロジェクト設定とローカル認証は除外
+agents/**/.clasp.json
+.clasprc.json

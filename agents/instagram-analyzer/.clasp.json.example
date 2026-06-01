@@ -1,0 +1,5 @@
+{
+  "scriptId": "ここにApps ScriptのscriptIdを入れる",
+  "rootDir": ".",
+  "fileExtension": "gs"
+}
